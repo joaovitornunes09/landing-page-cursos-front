@@ -1,0 +1,24 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opovo_frontend_dev
+    ports:
+      - "5177:5177"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+      - VITE_API_PORT=${VITE_API_PORT}
+    env_file:
+      - .env
+    networks:
+      - frontend_network
+    restart: unless-stopped
+
+networks:
+  frontend_network:
+    driver: bridge

@@ -1,0 +1,17 @@
+# React Frontend .dockerignore
+node_modules
+.git
+.gitignore
+README.md
+.env
+.env.*
+dist
+coverage
+.nyc_output
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+docker-compose.yml
+Dockerfile*
